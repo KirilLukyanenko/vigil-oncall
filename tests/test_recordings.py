@@ -2,6 +2,7 @@
 
 import json
 import lzma
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -18,20 +19,21 @@ GIVEAWAYS = (
     "garbage",
     "lab:tick",
     "pg_sleep(3600)",
-    "k6",
     "scenario",
     "truth",
     "scratchpad",
     "users\\",
     "arbbot",
 )
+WHOLE_WORDS = re.compile(r"(?<![a-z0-9])k6(?![a-z0-9])")
+"""Pod names end in random letters, so a short word counts only when it stands alone."""
 
 
 @pytest.mark.parametrize("folder", RECORDINGS, ids=lambda p: p.name)
 def test_nothing_gives_the_fault_away(folder: Path) -> None:
     for file in folder.iterdir():
         text = lzma.decompress(file.read_bytes()).decode() if file.suffix == ".xz" else file.read_text("utf-8")
-        found = [w for w in GIVEAWAYS if w in text.lower()]
+        found = [w for w in GIVEAWAYS if w in text.lower()] + WHOLE_WORDS.findall(text.lower())
         assert not found, f"{file.name} contains {found}"
 
 
