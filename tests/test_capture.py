@@ -33,6 +33,10 @@ def test_scrub_removes_build_paths_and_the_cloud_project() -> None:
     assert capture.scrub(raw.replace("\\\\", "\\")) == capture.scrub(raw)
 
 
+def test_scrub_removes_a_path_that_was_cut_in_the_middle() -> None:
+    assert capture.scrub(r'"Failed at Risk.Score() in C:\\Users\\me\\Docu"') == '"Failed at Risk.Score() in ..."'
+
+
 def test_our_own_clients_are_not_part_of_the_platform() -> None:
     assert capture.OURS.match("clients-x7k2p")
     assert not capture.OURS.match("payments-678c4dbc77-96v74")

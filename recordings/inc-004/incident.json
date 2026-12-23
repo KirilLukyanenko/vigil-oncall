@@ -1,0 +1,14 @@
+{
+ "id": "inc-004",
+ "alert": {
+  "name": "DeadLettersWritten",
+  "severity": "warning",
+  "summary": "26.31578947368421 messages dead-lettered to payments.events.v1.risk.dlq in the last 10 minutes",
+  "labels": {
+   "topic": "payments.events.v1.risk.dlq"
+  },
+  "fired_at": "2026-12-23T22:03:46.798Z"
+ },
+ "window_start": "2026-12-23T21:56:55.339Z",
+ "now": "2026-12-23T22:04:46.799Z"
+}

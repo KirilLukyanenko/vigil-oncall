@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-004",
+ "verdict": "incident",
+ "fault": "dependency_down",
+ "components": [
+  "redis"
+ ],
+ "injected_at": "2026-12-23T22:02:56.119000Z",
+ "split": "dev",
+ "decisive": [
+  "redis.*(CrashLoop|BackOff|0/1|restarts)",
+  "append only file.*Permission denied|Permission denied",
+  "Redis(Connection|Timeout)Exception"
+ ],
+ "notes": "The folder of the append-only file has no permissions, so Redis crash-loops after a restart."
+}

@@ -1,0 +1,605 @@
+{
+ "workloads": [
+  {
+   "namespace": "cnpg-system",
+   "kind": "Deployment",
+   "name": "cloudnative-pg",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "cnpg-system",
+   "kind": "Pod",
+   "name": "cloudnative-pg-d9f467777-nmzjf",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "data",
+   "kind": "Pod",
+   "name": "redis-0",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 4,
+   "detail": "redis waiting: CrashLoopBackOff; redis last exit code 1 (Error) at 22:04:18"
+  },
+  {
+   "namespace": "data",
+   "kind": "Pod",
+   "name": "vigil-pg-1",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "data",
+   "kind": "StatefulSet",
+   "name": "redis",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Deployment",
+   "name": "strimzi-cluster-operator",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Deployment",
+   "name": "vigil-entity-operator",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Deployment",
+   "name": "vigil-kafka-exporter",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "strimzi-cluster-operator-5f6b5b498-42nzr",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "vigil-dual-role-0",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "vigil-dual-role-1",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "vigil-dual-role-2",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "vigil-entity-operator-66b7884cb9-jwrh5",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "kafka",
+   "kind": "Pod",
+   "name": "vigil-kafka-exporter-7cd7f6c47c-9vqmz",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Deployment",
+   "name": "keda-admission-webhooks",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Deployment",
+   "name": "keda-operator",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Deployment",
+   "name": "keda-operator-metrics-apiserver",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Pod",
+   "name": "keda-admission-webhooks-7db48f7f89-v5j9x",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Pod",
+   "name": "keda-operator-69d8d6d55b-72p6h",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "keda",
+   "kind": "Pod",
+   "name": "keda-operator-metrics-apiserver-867b4df494-v4l74",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Deployment",
+   "name": "agent",
+   "ready": 0,
+   "desired": 0,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Deployment",
+   "name": "cases",
+   "ready": 3,
+   "desired": 3,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Deployment",
+   "name": "ledger",
+   "ready": 3,
+   "desired": 3,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Deployment",
+   "name": "payments",
+   "ready": 4,
+   "desired": 4,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Deployment",
+   "name": "risk",
+   "ready": 0,
+   "desired": 4,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "cases-5df7f868fb-2jf5b",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "cases-5df7f868fb-5xnhs",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "cases-5df7f868fb-jlxv4",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "ledger-6db478489c-h9xv4",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "ledger-6db478489c-ndzrq",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "ledger-6db478489c-rfldr",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "payments-7d7fb87b96-94r6q",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "payments-7d7fb87b96-cbjq5",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "payments-7d7fb87b96-cthw9",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "payments-7d7fb87b96-g8mtz",
+   "ready": 1,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "risk-78c89fd9cc-75mt6",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "risk-78c89fd9cc-9vgj6",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "risk-78c89fd9cc-px29l",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  },
+  {
+   "namespace": "vigil",
+   "kind": "Pod",
+   "name": "risk-78c89fd9cc-scfvh",
+   "ready": 0,
+   "desired": 1,
+   "restarts": 0,
+   "detail": ""
+  }
+ ],
+ "events": [
+  {
+   "time": "2026-12-23T22:00:33.990935Z",
+   "type": "Normal",
+   "object": "vigil/Pod/ledger-6db478489c-rfldr",
+   "reason": "Scheduled",
+   "message": "Successfully assigned vigil/ledger-6db478489c-rfldr to vigil-lab",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:33Z",
+   "type": "Normal",
+   "object": "vigil/Deployment/ledger",
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set ledger-6db478489c from 2 to 3",
+   "count": 2
+  },
+  {
+   "time": "2026-12-23T22:00:33Z",
+   "type": "Normal",
+   "object": "vigil/HorizontalPodAutoscaler/keda-hpa-ledger",
+   "reason": "SuccessfulRescale",
+   "message": "New size: 3; reason: external metric s0-kafka-ledger-commands-v1(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ledger,},MatchExpressions:[]LabelSelectorRequirement{},}) above target",
+   "count": 4
+  },
+  {
+   "time": "2026-12-23T22:00:33Z",
+   "type": "Normal",
+   "object": "vigil/ReplicaSet/ledger-6db478489c",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: ledger-6db478489c-rfldr",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:34.848710Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-px29l",
+   "reason": "Scheduled",
+   "message": "Successfully assigned vigil/risk-78c89fd9cc-px29l to vigil-lab",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:34Z",
+   "type": "Normal",
+   "object": "vigil/Deployment/risk",
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set risk-78c89fd9cc from 2 to 3",
+   "count": 2
+  },
+  {
+   "time": "2026-12-23T22:00:34Z",
+   "type": "Normal",
+   "object": "vigil/HorizontalPodAutoscaler/keda-hpa-risk",
+   "reason": "SuccessfulRescale",
+   "message": "New size: 3; reason: external metric s0-kafka-payments-events-v1(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: risk,},MatchExpressions:[]LabelSelectorRequirement{},}) above target",
+   "count": 2
+  },
+  {
+   "time": "2026-12-23T22:00:34Z",
+   "type": "Normal",
+   "object": "vigil/Pod/ledger-6db478489c-rfldr",
+   "reason": "Created",
+   "message": "Container created",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:34Z",
+   "type": "Normal",
+   "object": "vigil/Pod/ledger-6db478489c-rfldr",
+   "reason": "Pulled",
+   "message": "Container image \"ghcr.io/kirillukyanenko/vigil-ledger:1528f6c40c3694c752aae33680207c711e3a1792\" already present on machine and can be accessed by the pod",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:34Z",
+   "type": "Normal",
+   "object": "vigil/ReplicaSet/risk-78c89fd9cc",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: risk-78c89fd9cc-px29l",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:35Z",
+   "type": "Normal",
+   "object": "vigil/Pod/ledger-6db478489c-rfldr",
+   "reason": "Started",
+   "message": "Container started",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:35Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-px29l",
+   "reason": "Created",
+   "message": "Container created",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:35Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-px29l",
+   "reason": "Pulled",
+   "message": "Container image \"ghcr.io/kirillukyanenko/vigil-risk:1528f6c40c3694c752aae33680207c711e3a1792\" already present on machine and can be accessed by the pod",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:35Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-px29l",
+   "reason": "Started",
+   "message": "Container started",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:36Z",
+   "type": "Warning",
+   "object": "vigil/Pod/ledger-6db478489c-rfldr",
+   "reason": "Unhealthy",
+   "message": "Startup probe failed: Get \"http://10.42.0.207:8080/health/live\": dial tcp 10.42.0.207:8080: connect: connection refused",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:49.863713Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-75mt6",
+   "reason": "Scheduled",
+   "message": "Successfully assigned vigil/risk-78c89fd9cc-75mt6 to vigil-lab",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:49Z",
+   "type": "Normal",
+   "object": "vigil/Deployment/risk",
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set risk-78c89fd9cc from 3 to 4",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:49Z",
+   "type": "Normal",
+   "object": "vigil/HorizontalPodAutoscaler/keda-hpa-risk",
+   "reason": "SuccessfulRescale",
+   "message": "New size: 4; reason: external metric s0-kafka-payments-events-v1(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: risk,},MatchExpressions:[]LabelSelectorRequirement{},}) above target",
+   "count": 10
+  },
+  {
+   "time": "2026-12-23T22:00:49Z",
+   "type": "Normal",
+   "object": "vigil/ReplicaSet/risk-78c89fd9cc",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: risk-78c89fd9cc-75mt6",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:50Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-75mt6",
+   "reason": "Created",
+   "message": "Container created",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:50Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-75mt6",
+   "reason": "Pulled",
+   "message": "Container image \"ghcr.io/kirillukyanenko/vigil-risk:1528f6c40c3694c752aae33680207c711e3a1792\" already present on machine and can be accessed by the pod",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:00:50Z",
+   "type": "Normal",
+   "object": "vigil/Pod/risk-78c89fd9cc-75mt6",
+   "reason": "Started",
+   "message": "Container started",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:02:57Z",
+   "type": "Warning",
+   "object": "data/Pod/redis-0",
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: ",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:03:08Z",
+   "type": "Warning",
+   "object": "data/Pod/redis-0",
+   "reason": "Unhealthy",
+   "message": "Readiness probe errored and resulted in unknown state: rpc error: code = NotFound desc = failed to exec in container: failed to load task: no running task found: task 05a4432b00727d7439687c0e300254faa3629f633c317b19dca6eaf2535c5869 not found",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:04:18Z",
+   "type": "Normal",
+   "object": "data/Pod/redis-0",
+   "reason": "Created",
+   "message": "Container created",
+   "count": 5
+  },
+  {
+   "time": "2026-12-23T22:04:18Z",
+   "type": "Normal",
+   "object": "data/Pod/redis-0",
+   "reason": "Pulled",
+   "message": "Container image \"redis:8.10.3-alpine\" already present on machine and can be accessed by the pod",
+   "count": 5
+  },
+  {
+   "time": "2026-12-23T22:04:18Z",
+   "type": "Normal",
+   "object": "data/Pod/redis-0",
+   "reason": "Started",
+   "message": "Container started",
+   "count": 5
+  },
+  {
+   "time": "2026-12-23T22:04:18Z",
+   "type": "Warning",
+   "object": "data/Pod/redis-0",
+   "reason": "Unhealthy",
+   "message": "Readiness probe errored and resulted in unknown state: rpc error: code = NotFound desc = failed to exec in container: failed to create exec \"6b8caff028e867b2d8950a4f7594f661ceac5c8ff5048d11d90cc3e73bf25ef9\": task 1afead8e63d3bf41d1a00eb513c13c43145630c5149979b76a943245f458d30a not found",
+   "count": 1
+  },
+  {
+   "time": "2026-12-23T22:04:27Z",
+   "type": "Warning",
+   "object": "data/Pod/redis-0",
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container redis in pod redis-0_data(507a9213-12a9-4d70-91fe-9f0204ed0e22)",
+   "count": 12
+  },
+  {
+   "time": "2026-12-23T22:04:45Z",
+   "type": "Warning",
+   "object": "vigil/Pod/risk-78c89fd9cc-75mt6",
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.42.0.209:8080/health/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "count": 23
+  },
+  {
+   "time": "2026-12-23T22:04:45Z",
+   "type": "Warning",
+   "object": "vigil/Pod/risk-78c89fd9cc-9vgj6",
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.42.0.198:8080/health/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "count": 23
+  }
+ ]
+}

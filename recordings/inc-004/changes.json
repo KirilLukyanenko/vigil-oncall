@@ -1,0 +1,17 @@
+[
+ {
+  "time": "2026-12-23T22:00:37.328Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 2 -> 3"
+ },
+ {
+  "time": "2026-12-23T22:00:37.328Z",
+  "object": "vigil/risk",
+  "change": "replicas: 2 -> 3"
+ },
+ {
+  "time": "2026-12-23T22:00:53.251Z",
+  "object": "vigil/risk",
+  "change": "replicas: 3 -> 4"
+ }
+]

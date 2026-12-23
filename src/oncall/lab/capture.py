@@ -52,6 +52,8 @@ def scrub(text: str) -> str:
     text = re.sub(
         r"(?:[A-Za-z]:|/)[^\s\"]*?[\\/]+src[\\/]+(Vigil[^\s\":]*)", lambda m: "src/" + re.sub(r"\\+", "/", m[1]), text
     )
+    # A long message is cut, sometimes in the middle of such a path.
+    text = re.sub(r"[A-Za-z]:\\+Users\\[^\s\"]*", "...", text)
     return re.sub(r"\bvigil-lab\.[\w.-]+\.internal\b", "vigil-lab", text)
 
 
