@@ -1,6 +1,6 @@
 | Variant | Runs | Correct | 95% interval | Proven | Confidently wrong | False alarms | Right every time | Median time | API price per run |
 |---|---|---|---|---|---|---|---|---|---|
-| runbook | 2 | 1/2 | 9%-91% | 1/2 | 0 | 0 | 1/2 | 0 s | $0.00 |
-| one-shot | 6 | 6/6 | 61%-100% | 6/6 | 0 | 0 | 2/2 | 29 s | $0.13 |
-| tools | 6 | 6/6 | 61%-100% | 6/6 | 0 | 0 | 2/2 | 45 s | $0.30 |
-| tools+check | 6 | 6/6 | 61%-100% | 6/6 | 0 | 0 | 2/2 | 42 s | $0.31 |
+| runbook | 3 | 1/3 | 6%-79% | 1/3 | 0 | 0 | 1/3 | 0 s | $0.00 |
+| one-shot | 9 | 9/9 | 70%-100% | 9/9 | 0 | 0 | 3/3 | 27 s | $0.15 |
+| tools | 9 | 9/9 | 70%-100% | 9/9 | 0 | 0 | 3/3 | 39 s | $0.27 |
+| tools+check | 9 | 9/9 | 70%-100% | 9/9 | 0 | 0 | 3/3 | 39 s | $0.27 |

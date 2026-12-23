@@ -133,6 +133,71 @@ def pool_size(size: int) -> Step:
     return apply
 
 
+# --- faults that do not write their own name into a log ---
+
+
+def release_same_code(service: str, tag: str) -> Step:
+    """A release that changes nothing: the running image under a new tag. A decoy right before the real fault."""
+
+    def apply(lab: Lab) -> None:
+        image = f"ghcr.io/kirillukyanenko/vigil-{service}"
+        lab.ssh(f"sudo k3s ctr -n k8s.io images tag --force {image}:{GOOD_RISK} {image}:{tag} >/dev/null")
+        lab.kubectl("set", "image", "-n", "vigil", f"deploy/{service}", f"{service}={image}:{tag}")
+
+    return apply
+
+
+def then(*steps: Step) -> Step:
+    def apply(lab: Lab) -> None:
+        for step in steps:
+            step(lab)
+
+    return apply
+
+
+def back_to_good(service: str) -> Step:
+    image = f"ghcr.io/kirillukyanenko/vigil-{service}:{GOOD_RISK}"
+    return lambda lab: lab.kubectl("set", "image", "-n", "vigil", f"deploy/{service}", f"{service}={image}")
+
+
+def lock_outbox(lab: Lab) -> None:
+    sql = "begin; lock table outbox in share mode; select pg_sleep(3600);"
+    lab.kubectl(*PSQL, "bash", "-c", f'nohup psql -d paymentsdb -c "{sql}" >/dev/null 2>&1 &')
+
+
+POSTGRES_NETNS = (
+    "sudo nsenter -n -t $(sudo k3s crictl inspect --output go-template --template '{{.info.pid}}' "
+    "$(sudo k3s crictl ps -q --label io.kubernetes.pod.name=vigil-pg-1 --label io.kubernetes.container.name=postgres | head -1))"
+)
+
+
+def slow_postgres_network(lab: Lab) -> None:
+    lab.ssh(f"sudo modprobe sch_netem && {POSTGRES_NETNS} tc qdisc replace dev eth0 root netem delay 60ms limit 50000")
+
+
+def normal_postgres_network(lab: Lab) -> None:
+    lab.ssh(f"{POSTGRES_NETNS} tc qdisc del dev eth0 root || true")
+
+
+BURN = "for i in $(seq 24); do while :; do :; done & done; wait"
+
+
+def burn_node_cpu(lab: Lab) -> None:
+    lab.ssh(f"sudo systemd-run --unit=nightly-report --collect bash -c '{BURN}'")
+
+
+def stop_burning(lab: Lab) -> None:
+    lab.ssh("sudo systemctl stop nightly-report || true")
+
+
+def change_balances(sign: str) -> Step:
+    sql = (
+        f"update accounts set balance_minor = balance_minor {sign} 500000 where id in "
+        "(select id from accounts where kind='customer' order by id limit 3)"
+    )
+    return lambda lab: lab.kubectl(*PSQL, "psql", "-d", "ledgerdb", "-Atc", sql)
+
+
 SCENARIOS = {
     s.id: s
     for s in (
@@ -176,6 +241,44 @@ SCENARIOS = {
             "inc-006", traffic(10), traffic(40), ("PaymentsVolumeDropped",), None,
             before=set_env("risk", "Risk__Label", "default"),
             notes="Clients send a quarter of the usual traffic. The platform is healthy.",
+        ),
+        Scenario(
+            "inc-007", lock_outbox, then(unlock_rows, back_to_good("payments")),
+            ("PaymentsServerErrors", "PaymentsNotDecided"),
+            Fault.LOCK_CONTENTION, (Component.PAYMENTS, Component.POSTGRES),
+            (r"cnpg_backends_waiting", r"max_tx_duration", r"lock timeout|LOCK TABLE"),
+            before=release_same_code("payments", "5c0e9a7d41b86f2390c7de15a8b4f6032d9e71ac"),
+            notes="A manual session holds a table lock on the payments outbox, so every write waits and the pool runs "
+            "out. A release of payments three minutes earlier is identical code.",
+        ),
+        Scenario(
+            "inc-008", slow_postgres_network, then(normal_postgres_network, back_to_good("ledger")),
+            ("ConsumerLagHigh", "PaymentsLatencySLOBreached", "PaymentsNotDecided"),
+            Fault.NETWORK_LATENCY, (Component.NETWORK,),
+            (r"postgresql", r"db_client_operation|db_client_connection", r"cnpg_backends"),
+            split="held_out",
+            before=release_same_code("ledger", "e81f4b20c96d73a5078be2f1d4c6390a5b7f8e12"),
+            notes="Every packet from Postgres is delayed by 60 ms. Postgres itself is idle and nothing waits on locks. "
+            "A release of ledger three minutes earlier is identical code.",
+        ),
+        Scenario(
+            "inc-009", burn_node_cpu, stop_burning,
+            ("PaymentsLatencySLOBreached", "ConsumerLagHigh", "PaymentsNotDecided"),
+            Fault.CPU_SATURATION, (Component.NODE,),
+            (r"node_cpu|node_load", r"nightly-report", r"node_.*(9\d|100)"),
+            split="held_out",
+            before=set_env("cases", "Cases__PageSize", "60"),
+            notes="A process outside Kubernetes takes the node's CPU. No workload was changed.",
+        ),
+        Scenario(
+            "inc-010", change_balances("+"), then(change_balances("-"), back_to_good("ledger")),
+            ("LedgerBalanceMismatch",),
+            Fault.DATA_TAMPERING, (Component.LEDGER, Component.POSTGRES),
+            (r"balance_mismatches", r"unbalanced_entries"),
+            split="held_out",
+            before=release_same_code("ledger", "7a3d5e90b1c84f26e07d9b35c2f8a1640e6d4b97"),
+            notes="Three balances were raised by hand in ledgerdb, past the journal. The number stays at three while "
+            "payments keep flowing. A release of ledger three minutes earlier is identical code.",
         ),
     )
 }  # fmt: skip
