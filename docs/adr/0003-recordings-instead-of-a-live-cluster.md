@@ -13,7 +13,7 @@ runs of one variant, needs the same incident again.
   as it would in production. Everything else is JSON in the repository.
 - The recording ends at the moment the agent is called. Later data does not exist in it.
 - Each scenario also makes one harmless change a few minutes before the fault, so "something changed" is not the
-  answer by itself.
+  answer by itself. (`inc-004` has none: that setting already had the value.)
 - Ids are neutral (`inc-001`). A test searches every recording for words that would give the injection away.
 
 ## Limits
