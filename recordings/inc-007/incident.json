@@ -1,0 +1,14 @@
+{
+ "id": "inc-007",
+ "alert": {
+  "name": "DeadLettersWritten",
+  "severity": "warning",
+  "summary": "7.146631578947369 messages dead-lettered to ledger.events.v1.payments.dlq in the last 10 minutes",
+  "labels": {
+   "topic": "ledger.events.v1.payments.dlq"
+  },
+  "fired_at": "2026-12-23T22:24:47.217Z"
+ },
+ "window_start": "2026-12-23T22:15:59.603Z",
+ "now": "2026-12-23T22:25:47.218Z"
+}

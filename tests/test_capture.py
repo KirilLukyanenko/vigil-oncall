@@ -37,6 +37,10 @@ def test_scrub_removes_a_path_that_was_cut_in_the_middle() -> None:
     assert capture.scrub(r'"Failed at Risk.Score() in C:\\Users\\me\\Docu"') == '"Failed at Risk.Score() in ..."'
 
 
+def test_scrub_hides_the_load_generator_in_payment_memos() -> None:
+    assert capture.scrub('"memo": "k6 12-345"') == '"memo": "order 12-345"'
+
+
 def test_our_own_clients_are_not_part_of_the_platform() -> None:
     assert capture.OURS.match("clients-x7k2p")
     assert not capture.OURS.match("payments-678c4dbc77-96v74")

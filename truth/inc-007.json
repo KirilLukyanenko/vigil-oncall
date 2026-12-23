@@ -1,0 +1,17 @@
+{
+ "incident_id": "inc-007",
+ "verdict": "incident",
+ "fault": "lock_contention",
+ "components": [
+  "payments",
+  "postgres"
+ ],
+ "injected_at": "2026-12-23T22:22:05.336000Z",
+ "split": "dev",
+ "decisive": [
+  "cnpg_backends_waiting",
+  "max_tx_duration",
+  "lock timeout|LOCK TABLE"
+ ],
+ "notes": "A manual session holds a table lock on the payments outbox, so every write waits and the pool runs out. A release of payments three minutes earlier is identical code."
+}

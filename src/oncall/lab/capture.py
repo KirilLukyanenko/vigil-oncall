@@ -54,6 +54,8 @@ def scrub(text: str) -> str:
     )
     # A long message is cut, sometimes in the middle of such a path.
     text = re.sub(r"[A-Za-z]:\\+Users\\[^\s\"]*", "...", text)
+    # The load generator signs each payment with its own name.
+    text = re.sub(r"\bk6 (?=\d+-\d+)", "order ", text)
     return re.sub(r"\bvigil-lab\.[\w.-]+\.internal\b", "vigil-lab", text)
 
 
