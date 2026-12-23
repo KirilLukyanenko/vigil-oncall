@@ -23,9 +23,15 @@ recording/ -> MCP server -> claude -p -> report -> evidence check -> grade
 | `taxonomy.py` | Closed lists: components and fault types |
 | `models.py` | Contracts: `Incident` (seen by the agent), `Report` (its answer), `Truth` (seen by the scorer) |
 | `telemetry.py` | Read-only queries over one recording; same arguments, same text |
+| `replay.py` | Starts Prometheus from a recording in Docker |
 | `server.py` | MCP server for one investigation: numbers and logs each call, accepts the report |
 | `evidence.py` | Runs each cited query again and looks for the quote |
 | `scoring.py` | Correct, proven, confidently wrong, false alarm; Wilson intervals |
+| `prompts.py` | One system prompt for every model variant, with a version |
+| `investigate.py` | Runs one variant: starts `claude -p`, reads the log and the usage |
+| `evals.py` | Variants x incidents x repeats, one JSON line per run, the table |
+| `lab/faults.py` | The scenarios: harmless change, fault, repair, truth |
+| `lab/record.py`, `lab/capture.py` | Waits for calm, injects, waits for the alert, saves, repairs |
 
 ## Rules
 

@@ -7,3 +7,4 @@ dist/
 /work/
 .kubeconfig
 .env
+/evals/runs/pilot*/
