@@ -1,0 +1,12 @@
+{
+ "id": "inc-010",
+ "alert": {
+  "name": "LedgerBalanceMismatch",
+  "severity": "critical",
+  "summary": "3 accounts have a balance that differs from their postings",
+  "labels": {},
+  "fired_at": "2026-12-23T23:28:39.641Z"
+ },
+ "window_start": "2026-12-23T23:21:13.168Z",
+ "now": "2026-12-23T23:29:39.641Z"
+}

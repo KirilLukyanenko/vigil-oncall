@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-010",
+ "verdict": "incident",
+ "fault": "data_tampering",
+ "components": [
+  "ledger",
+  "postgres"
+ ],
+ "injected_at": "2026-12-23T23:27:17.982000Z",
+ "split": "held_out",
+ "decisive": [
+  "balance_mismatches",
+  "unbalanced_entries"
+ ],
+ "notes": "Three balances were raised by hand in ledgerdb, past the journal. The number stays at three while payments keep flowing. A release of ledger three minutes earlier is identical code."
+}
