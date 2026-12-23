@@ -1,0 +1,12 @@
+{
+ "id": "inc-008",
+ "alert": {
+  "name": "PaymentsNotDecided",
+  "severity": "critical",
+  "summary": "70.97% of accepted payments are not getting a decision",
+  "labels": {},
+  "fired_at": "2026-12-23T22:47:56.047Z"
+ },
+ "window_start": "2026-12-23T22:36:54.932Z",
+ "now": "2026-12-23T22:48:56.047Z"
+}

@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-008",
+ "verdict": "incident",
+ "fault": "network_latency",
+ "components": [
+  "network"
+ ],
+ "injected_at": "2026-12-23T22:42:59.520000Z",
+ "split": "held_out",
+ "decisive": [
+  "postgresql",
+  "db_client_operation|db_client_connection",
+  "cnpg_backends"
+ ],
+ "notes": "Every packet from Postgres is delayed by 60 ms. Postgres itself is idle and nothing waits on locks. A release of ledger three minutes earlier is identical code."
+}

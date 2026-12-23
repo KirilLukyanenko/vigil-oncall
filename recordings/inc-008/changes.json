@@ -1,0 +1,27 @@
+[
+ {
+  "time": "2026-12-23T22:39:59.866Z",
+  "object": "vigil/ledger",
+  "change": "image: ghcr.io/kirillukyanenko/vigil-ledger:1528f6c40c3694c752aae33680207c711e3a1792 -> ghcr.io/kirillukyanenko/vigil-ledger:e81f4b20c96d73a5078be2f1d4c6390a5b7f8e12"
+ },
+ {
+  "time": "2026-12-23T22:40:10.530Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T22:40:26.302Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 3 -> 4"
+ },
+ {
+  "time": "2026-12-23T22:46:56.019Z",
+  "object": "vigil/risk",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T22:47:59.108Z",
+  "object": "vigil/risk",
+  "change": "replicas: 3 -> 2"
+ }
+]
