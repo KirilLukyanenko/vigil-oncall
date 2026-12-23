@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-003",
+ "verdict": "incident",
+ "fault": "bad_release",
+ "components": [
+  "risk"
+ ],
+ "injected_at": "2026-12-23T20:28:20.495000Z",
+ "split": "dev",
+ "decisive": [
+  "OverflowException|too large or too small for an Int16",
+  "changes .*vigil-risk",
+  "db76076"
+ ],
+ "notes": "The new risk version converts the amount to a 16-bit integer: payments above 327.67 fail."
+}
