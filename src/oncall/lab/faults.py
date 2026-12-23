@@ -183,7 +183,11 @@ BURN = "for i in $(seq 24); do while :; do :; done & done; wait"
 
 
 def burn_node_cpu(lab: Lab) -> None:
-    lab.ssh(f"sudo systemd-run --unit=nightly-report --collect bash -c '{BURN}'")
+    # In a slice of its own: under system.slice it would only get what Kubernetes leaves over.
+    lab.ssh(
+        f"sudo systemd-run --slice=batch.slice --unit=nightly-report --collect bash -c '{BURN}' && "
+        "sudo systemctl set-property --runtime batch.slice CPUWeight=250"
+    )
 
 
 def stop_burning(lab: Lab) -> None:
@@ -267,7 +271,7 @@ SCENARIOS = {
             Fault.CPU_SATURATION, (Component.NODE,),
             (r"node_cpu|node_load", r"nightly-report", r"node_.*(9\d|100)"),
             split="held_out",
-            before=set_env("cases", "Cases__PageSize", "65"),
+            before=set_env("cases", "Cases__PageSize", "70"),
             rps=25,  # at 40 the node is already close to full, and the alert would not be about this fault
             notes="A process outside Kubernetes takes the node's CPU. No workload was changed.",
         ),
