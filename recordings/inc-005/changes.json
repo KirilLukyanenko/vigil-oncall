@@ -1,0 +1,52 @@
+[
+ {
+  "time": "2026-12-23T20:44:59.481Z",
+  "object": "vigil/risk",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T20:45:52.137Z",
+  "object": "vigil/cases",
+  "change": "env Cases__PageSize: 100 -> 75"
+ },
+ {
+  "time": "2026-12-23T20:47:26.867Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 3 -> 4"
+ },
+ {
+  "time": "2026-12-23T20:47:26.867Z",
+  "object": "vigil/risk",
+  "change": "replicas: 3 -> 4"
+ },
+ {
+  "time": "2026-12-23T20:48:51.166Z",
+  "object": "vigil/payments",
+  "change": "env ConnectionStrings__paymentsdb changed (value hidden)"
+ },
+ {
+  "time": "2026-12-23T20:52:42.580Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T20:53:14.125Z",
+  "object": "vigil/risk",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T20:53:45.736Z",
+  "object": "vigil/ledger",
+  "change": "replicas: 3 -> 2"
+ },
+ {
+  "time": "2026-12-23T20:54:12.029Z",
+  "object": "vigil/risk",
+  "change": "replicas: 3 -> 2"
+ },
+ {
+  "time": "2026-12-23T20:54:17.302Z",
+  "object": "vigil/cases",
+  "change": "replicas: 3 -> 2"
+ }
+]

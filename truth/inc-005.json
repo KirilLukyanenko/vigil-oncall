@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-005",
+ "verdict": "incident",
+ "fault": "pool_exhausted",
+ "components": [
+  "payments"
+ ],
+ "injected_at": "2026-12-23T20:48:47.727000Z",
+ "split": "dev",
+ "decisive": [
+  "connection pool has been exhausted",
+  "db_client_connection_(max|npgsql_pending)",
+  "Maximum Pool Size"
+ ],
+ "notes": "A settings change cut the payments connection pool to 1 per pod."
+}
