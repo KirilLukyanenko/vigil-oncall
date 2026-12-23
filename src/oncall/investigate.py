@@ -18,7 +18,7 @@ from oncall.telemetry import Recording
 
 Variant = Literal["runbook", "one-shot", "tools", "tools+check"]
 VARIANTS: tuple[Variant, ...] = ("runbook", "one-shot", "tools", "tools+check")
-MAX_TURNS = 45
+MAX_TURNS = 70
 TIME_LIMIT = 12 * 60
 
 
