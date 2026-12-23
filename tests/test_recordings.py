@@ -33,7 +33,8 @@ WHOLE_WORDS = re.compile(r"(?<![a-z0-9])k6(?![a-z0-9])")
 def test_nothing_gives_the_fault_away(folder: Path) -> None:
     for file in folder.iterdir():
         text = lzma.decompress(file.read_bytes()).decode() if file.suffix == ".xz" else file.read_text("utf-8")
-        found = [w for w in GIVEAWAYS if w in text.lower()] + WHOLE_WORDS.findall(text.lower())
+        text = text.lower()  # once: the metrics are tens of megabytes
+        found = [w for w in GIVEAWAYS if w in text] + (WHOLE_WORDS.findall(text) if "k6" in text else [])
         assert not found, f"{file.name} contains {found}"
 
 

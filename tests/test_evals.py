@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from oncall.evals import Row, read, table
+from oncall.evals import Row, by_incident, read, summary, table
 from oncall.investigate import Usage, Variant, read_result, runbook
 from oncall.scoring import Score
 from oncall.server import Session
@@ -28,6 +28,14 @@ def test_table_counts_per_variant(tmp_path: Path) -> None:
     file.write_text("".join(r.model_dump_json() + "\n" for r in rows), "utf-8")
     assert read(file) == rows
     assert "| tools | 2 | 1/2 | 9%-91% | 1/2 | 1 | 0 | 1/2 | 60 s | $0.50 |" in table(rows)
+
+
+def test_summary_splits_the_sets_and_shows_each_incident() -> None:
+    held = row("one-shot", "b", False).model_copy(update={"split": "held_out"})
+    text = summary([row("tools", "a", True), row("one-shot", "a", True), held])
+    assert "## Development incidents" in text and "## Held-out incidents" in text
+    assert "| a | dev | 1/1 | 1/1 |" in by_incident([row("tools", "a", True), row("one-shot", "a", True)])
+    assert "| b | held out | 0/1 | - |" in text
 
 
 def test_claude_output() -> None:

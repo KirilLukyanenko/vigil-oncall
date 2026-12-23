@@ -101,7 +101,7 @@ def run(
         if refused >= 2:
             say("Claude Code refused twice in a row (usage limit?). Continue later with the same --run-id.")
             break
-    text = table(done)
+    text = summary(done)
     (folder / "summary.md").write_text(text, "utf-8", newline="\n")
     say(text)
     return 4 if refused >= 2 else 0
@@ -135,3 +135,27 @@ def table(rows: list[Row]) -> str:
             f"| {statistics.median(r.seconds for r in rs):.0f} s | ${statistics.mean(r.usage.api_price_usd for r in rs):.2f} |"
         )
     return "\n".join(out) + "\n"
+
+
+def by_incident(rows: list[Row]) -> str:
+    """Correct runs per incident, with the mean confidence of the answers. It shows what the totals hide."""
+    shown = [v for v in VARIANTS if any(r.variant == v for r in rows)]
+    out = ["| Incident | Set | " + " | ".join(shown) + " |", "|---|---|" + "---|" * len(shown)]
+    for incident in sorted({r.incident for r in rows}):
+        cells: list[str] = []
+        for variant in shown:
+            rs = [r for r in rows if r.incident == incident and r.variant == variant]
+            sure = [r.report.confidence for r in rs if r.report]
+            mean = f" ({statistics.mean(sure):.2f})" if sure else ""
+            cells.append(f"{sum(r.score.correct for r in rs)}/{len(rs)}{mean}" if rs else "-")
+        split = next(r.split for r in rows if r.incident == incident).replace("_", " ")
+        out.append(f"| {incident} | {split} | " + " | ".join(cells) + " |")
+    return "\n".join(out) + "\n"
+
+
+def summary(rows: list[Row]) -> str:
+    parts = ["## All incidents", table(rows)]
+    for split, title in (("dev", "Development incidents"), ("held_out", "Held-out incidents")):
+        if some := [r for r in rows if r.split == split]:
+            parts += [f"## {title}", table(some)]
+    return "\n".join([*parts, "## Correct runs (mean confidence)", by_incident(rows)])
