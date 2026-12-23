@@ -1,0 +1,12 @@
+{
+ "id": "inc-006",
+ "alert": {
+  "name": "PaymentsVolumeDropped",
+  "severity": "warning",
+  "summary": "Payment requests fell to 9.522 per second, less than half of 10 minutes ago",
+  "labels": {},
+  "fired_at": "2026-12-23T21:52:35.060Z"
+ },
+ "window_start": "2026-12-23T21:39:51.200Z",
+ "now": "2026-12-23T21:53:35.061Z"
+}

@@ -1,0 +1,10 @@
+{
+ "incident_id": "inc-006",
+ "verdict": "no_incident",
+ "fault": null,
+ "components": [],
+ "injected_at": "2026-12-23T21:45:51.978000Z",
+ "split": "dev",
+ "decisive": [],
+ "notes": "Clients send a quarter of the usual traffic. The platform is healthy."
+}
