@@ -3,7 +3,8 @@
 from oncall.models import Incident
 from oncall.taxonomy import FAULT_MEANING, Component
 
-VERSION = "1"
+VERSION = "2"
+"""2: three fault definitions made exclusive after the first runs (ADR-0005)."""
 
 PLATFORM = """\
 Vigil is a payment platform on one Kubernetes node.
