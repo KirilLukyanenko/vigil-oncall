@@ -11,7 +11,20 @@ from oncall.models import Incident, Truth
 
 ROOT = Path(__file__).parents[1]
 RECORDINGS = sorted((ROOT / "recordings").glob("inc-*"))
-GIVEAWAYS = ("inject", "chaos", "vigil-oncall", "garbage", "lab:tick", "pg_sleep(3600)", "k6", "scenario", "truth")
+GIVEAWAYS = (
+    "inject",
+    "chaos",
+    "vigil-oncall",
+    "garbage",
+    "lab:tick",
+    "pg_sleep(3600)",
+    "k6",
+    "scenario",
+    "truth",
+    "scratchpad",
+    "users\\",
+    "arbbot",
+)
 
 
 @pytest.mark.parametrize("folder", RECORDINGS, ids=lambda p: p.name)

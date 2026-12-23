@@ -129,11 +129,12 @@ def save(
     hidden = {"__name__", "alertname", "alertstate", "severity"}
 
     def write(name: str, value: Any) -> None:
-        (target / name).write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+        text = json.dumps(value, indent=1, ensure_ascii=False) + "\n"
+        (target / name).write_text(capture.scrub(text), "utf-8", newline="\n")
 
     def write_lines(name: str, rows: list[dict[str, Any]]) -> None:
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-        (target / name).write_text(text, "utf-8", newline="\n")
+        (target / name).write_text(capture.scrub(text), "utf-8", newline="\n")
 
     state, pods = capture.cluster(lab, w, restarts_before)
     write("cluster.json", state)

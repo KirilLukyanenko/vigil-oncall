@@ -1,0 +1,17 @@
+{
+ "incident_id": "inc-001",
+ "verdict": "incident",
+ "fault": "lock_contention",
+ "components": [
+  "ledger",
+  "postgres"
+ ],
+ "injected_at": "2026-12-23T20:09:14.837000Z",
+ "split": "dev",
+ "decisive": [
+  "cnpg_backends_waiting",
+  "max_tx_duration",
+  "lock timeout|canceling statement|FOR UPDATE"
+ ],
+ "notes": "A manual session holds row locks on a quarter of the customer accounts in ledgerdb."
+}

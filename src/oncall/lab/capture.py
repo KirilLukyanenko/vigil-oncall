@@ -47,6 +47,14 @@ class Window:
         return out
 
 
+def scrub(text: str) -> str:
+    """Build machine paths and the cloud project in the node name are nobody's business and explain nothing."""
+    text = re.sub(
+        r"(?:[A-Za-z]:|/)[^\s\"]*?[\\/]+src[\\/]+(Vigil[^\s\":]*)", lambda m: "src/" + re.sub(r"\\+", "/", m[1]), text
+    )
+    return re.sub(r"\bvigil-lab\.[\w.-]+\.internal\b", "vigil-lab", text)
+
+
 def iso(t: datetime) -> str:
     return t.astimezone(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -89,7 +97,7 @@ def metrics(lab: Lab, w: Window, target: Path) -> int:
         blocks = list(pool.map(fetch, names))
     with lzma.open(target, "wt", encoding="utf-8", newline="\n", preset=6) as f:
         for block in blocks:
-            f.writelines(line + "\n" for line in block)
+            f.writelines(scrub(line) + "\n" for line in block)
         f.write("# EOF\n")
     return sum(map(len, blocks))
 

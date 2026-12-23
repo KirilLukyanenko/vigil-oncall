@@ -27,6 +27,12 @@ def test_lines_outside_the_window_are_dropped() -> None:
     assert capture.pod_line("redis-0", "not a log line", WINDOW) is None
 
 
+def test_scrub_removes_build_paths_and_the_cloud_project() -> None:
+    raw = r"at Risk.Score() in C:\\Users\\me\\src\\Vigil.Risk\\RiskHandler.cs:line 70 on vigil-lab.c.proj-1.internal"
+    assert capture.scrub(raw) == "at Risk.Score() in src/Vigil.Risk/RiskHandler.cs:line 70 on vigil-lab"
+    assert capture.scrub(raw.replace("\\\\", "\\")) == capture.scrub(raw)
+
+
 def test_our_own_clients_are_not_part_of_the_platform() -> None:
     assert capture.OURS.match("clients-x7k2p")
     assert not capture.OURS.match("payments-678c4dbc77-96v74")
