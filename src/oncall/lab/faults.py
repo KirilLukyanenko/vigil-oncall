@@ -14,6 +14,9 @@ CLIENTS = Path(__file__).parents[3] / "lab" / "clients.yaml"
 STORAGE = "/var/lib/rancher/k3s/storage"
 
 
+USUAL_RPS = 40
+
+
 @dataclass(frozen=True)
 class Scenario:
     id: str
@@ -27,6 +30,7 @@ class Scenario:
     notes: str = ""
     before: Step | None = field(default=None)
     """A harmless change made a few minutes earlier, so that 'something changed' is never the answer by itself."""
+    rps: int = USUAL_RPS
 
     def truth(self, injected_at: str) -> Truth:
         return Truth.model_validate(
@@ -263,7 +267,8 @@ SCENARIOS = {
             Fault.CPU_SATURATION, (Component.NODE,),
             (r"node_cpu|node_load", r"nightly-report", r"node_.*(9\d|100)"),
             split="held_out",
-            before=set_env("cases", "Cases__PageSize", "60"),
+            before=set_env("cases", "Cases__PageSize", "65"),
+            rps=25,  # at 40 the node is already close to full, and the alert would not be about this fault
             notes="A process outside Kubernetes takes the node's CPU. No workload was changed.",
         ),
         Scenario(

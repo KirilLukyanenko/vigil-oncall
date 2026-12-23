@@ -10,7 +10,7 @@ from typing import Any
 
 from oncall.lab import capture
 from oncall.lab.cluster import Lab
-from oncall.lab.faults import Scenario
+from oncall.lab.faults import USUAL_RPS, Scenario, traffic
 
 VIGIL_ALERTS = (
     "PaymentsNotDecided|PaymentsServerErrors|PaymentsVolumeDropped|PodsNotReady|PodRestarting|LedgerUnbalancedEntries"
@@ -69,7 +69,17 @@ def wait_for_calm(lab: Lab, say: Say, limit: float = 1500) -> None:
 def record(
     lab: Lab, scenario: Scenario, root: Path, say: Say, calm_minutes: float = 7, limit_minutes: float = 14
 ) -> Path:
-    wait_for_calm(lab, say)
+    if scenario.rps != USUAL_RPS:
+        traffic(scenario.rps)(lab)
+    try:
+        wait_for_calm(lab, say)
+        return record_calm(lab, scenario, root, say, calm_minutes, limit_minutes)
+    finally:
+        if scenario.rps != USUAL_RPS:
+            traffic(USUAL_RPS)(lab)
+
+
+def record_calm(lab: Lab, scenario: Scenario, root: Path, say: Say, calm_minutes: float, limit_minutes: float) -> Path:
     start = datetime.now(UTC)
     restarts_before = capture.restarts(lab.kubectl_json("get", "pods", "-A")["items"])
     feed = ChangeFeed(lab)
@@ -80,6 +90,9 @@ def record(
             scenario.before(lab)
             say("harmless change made")
         time.sleep(calm_minutes * 60 / 2)
+        active = {r["metric"]["alertname"] for r in lab.prom(f'ALERTS{{alertname=~"{VIGIL_ALERTS}"}}')}
+        if early := sorted(active & set(scenario.alerts)):
+            raise RuntimeError(f"already active before the fault: {early}. The alert would not be about this fault")
         injected = datetime.now(UTC)
         scenario.inject(lab)
         say("fault in")

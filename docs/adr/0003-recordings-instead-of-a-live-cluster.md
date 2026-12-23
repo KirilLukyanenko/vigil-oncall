@@ -21,4 +21,8 @@ runs of one variant, needs the same incident again.
 - Traces are sampled twice: 10% in the platform, then a few ordinary, failed and slow ones per two minutes.
 - The replay looks back 2 minutes for a sample, not 5, because the stored text has no end-of-series markers.
 - The load generator is outside the platform and is left out of the recording.
+- The harmless change is a rollout, and a rollout has effects: in `inc-002`, `inc-006` and `inc-007` another alert was
+  already pending when the fault went in. The alert that called the agent was a different one, caused by the fault.
+- A first recording of `inc-009` was discarded before any run: latency had passed its limit before the fault, because
+  the node was nearly full. It was recorded again at 25 payments per second, and the recorder now refuses such a start.
 - One node, synthetic traffic: these incidents are simpler than those of a large company.
