@@ -1,0 +1,17 @@
+[
+ {
+  "time": "2026-12-23T21:24:53.330Z",
+  "object": "vigil/ledger",
+  "change": "env Ledger__ReportName: (none) -> daily"
+ },
+ {
+  "time": "2026-12-23T21:25:14.421Z",
+  "object": "vigil/risk",
+  "change": "replicas: 4 -> 3"
+ },
+ {
+  "time": "2026-12-23T21:26:59.814Z",
+  "object": "vigil/risk",
+  "change": "replicas: 3 -> 4"
+ }
+]

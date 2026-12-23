@@ -1,0 +1,15 @@
+{
+ "id": "inc-002",
+ "alert": {
+  "name": "PodRestarting",
+  "severity": "warning",
+  "summary": "kafka/vigil-dual-role-1 restarted 2.964 times in 10 minutes",
+  "labels": {
+   "namespace": "kafka",
+   "pod": "vigil-dual-role-1"
+  },
+  "fired_at": "2026-12-23T21:29:24.537Z"
+ },
+ "window_start": "2026-12-23T21:21:48.319Z",
+ "now": "2026-12-23T21:30:24.537Z"
+}

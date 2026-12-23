@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-002",
+ "verdict": "incident",
+ "fault": "broker_down",
+ "components": [
+  "kafka"
+ ],
+ "injected_at": "2026-12-23T21:27:49.077000Z",
+ "split": "dev",
+ "decisive": [
+  "dual-role-1.*(CrashLoop|BackOff|0/1|restarts)",
+  "meta\\.properties|node\\.id",
+  "under_replicated|brokers"
+ ],
+ "notes": "The node id in one broker's meta.properties does not match, so it cannot start."
+}
