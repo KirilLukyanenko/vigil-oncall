@@ -50,6 +50,7 @@ class Recording:
         self.dir = directory
         self.incident = Incident.model_validate_json((directory / "incident.json").read_text("utf-8"))
         self._prom = prometheus
+        self.prometheus_url = str(prometheus.base_url).rstrip("/")
         self._cache: dict[str, Any] = {}
 
     def _json(self, name: str) -> Any:

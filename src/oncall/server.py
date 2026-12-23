@@ -27,7 +27,7 @@ class Session:
 
     def __init__(self, recording: Recording, log_file: Path, *, verify: bool) -> None:
         self.recording = recording
-        self.log = SessionLog()
+        self.log = read_log(log_file)  # not empty when the overview for a one-shot prompt was collected first
         self._file = log_file
         self._verify = verify
         self._save()
@@ -77,8 +77,16 @@ class Session:
         return "Accepted. Stop here."
 
 
-def build(session: Session) -> MCPServer[Any]:
+def build(session: Session, *, submit_only: bool = False) -> MCPServer[Any]:
     server: MCPServer[Any] = MCPServer("oncall", log_level="ERROR")
+
+    @server.tool(structured_output=False)
+    def submit_report(report: Report | dict[str, Any]) -> str:
+        """Submit the final answer. Quotes must be copied exactly from the results of the calls they cite."""
+        return session.submit(report.model_dump(mode="json") if isinstance(report, Report) else report)
+
+    if submit_only:
+        return server
 
     @server.tool(structured_output=False)
     def metrics_find(pattern: str) -> str:
@@ -127,11 +135,6 @@ def build(session: Session) -> MCPServer[Any]:
     def changes() -> str:
         """Changes to workloads in the window: images, settings, resources, replica counts."""
         return session.call("changes")
-
-    @server.tool(structured_output=False)
-    def submit_report(report: Report | dict[str, Any]) -> str:
-        """Submit the final answer. Quotes must be copied exactly from the results of the calls they cite."""
-        return session.submit(report.model_dump(mode="json") if isinstance(report, Report) else report)
 
     return server
 

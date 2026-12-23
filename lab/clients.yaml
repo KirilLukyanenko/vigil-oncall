@@ -1,0 +1,52 @@
+# Synthetic clients of the payments API: a constant arrival rate, no telemetry of their own.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: clients
+  namespace: vigil
+  labels:
+    app.kubernetes.io/name: clients
+    app.kubernetes.io/part-of: vigil-clients
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: clients
+        app.kubernetes.io/part-of: vigil-clients
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 12345
+        runAsGroup: 12345
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: clients
+          image: grafana/k6:2.4.0
+          args: [run, --quiet, /scripts/payments.js]
+          env:
+            - { name: BASE_URL, value: "http://payments.vigil.svc.cluster.local:8080" }
+            - { name: TARGET_RPS, value: "{rps}" }
+            - { name: RAMP, value: "30s" }
+            - { name: HOLD, value: "{hold}" }
+            - { name: REPLAY_RATIO, value: "0.05" }
+            - { name: DECISION_SAMPLE, value: "0.01" }
+          resources:
+            requests: { cpu: 500m, memory: 256Mi }
+            limits: { memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: scripts, mountPath: /scripts, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: scripts
+          configMap: { name: clients-script }
+        - name: tmp
+          emptyDir: { sizeLimit: 64Mi }
