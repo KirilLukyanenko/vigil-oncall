@@ -78,17 +78,13 @@ def unlock_rows(lab: Lab) -> None:
 # --- a store that cannot read its own files after a restart ---
 
 
-def corrupt_redis(lab: Lab) -> None:
-    script = (
-        "cd /data/appendonlydir && f=$(ls -t *.incr.aof | head -1) && printf '\\nGARBAGE\\n' >> $f && "
-        "redis-cli set lab:tick 1 >/dev/null && sleep 2 && redis-cli shutdown nosave"
-    )
+def lock_out_redis(lab: Lab) -> None:
+    script = "chmod 000 /data/appendonlydir && redis-cli shutdown nosave"
     lab.kubectl("exec", "-n", "data", "redis-0", "--", "sh", "-c", script, check=False)
 
 
-def repair_redis(lab: Lab) -> None:
-    # Risk history is a cache of features: starting empty is fine for the lab.
-    lab.ssh(f"sudo sh -c 'rm -rf {STORAGE}/*_data_data-redis-0/appendonlydir'")
+def let_redis_in(lab: Lab) -> None:
+    lab.ssh(f"sudo sh -c 'chmod 2700 {STORAGE}/*_data_data-redis-0/appendonlydir'")
     lab.kubectl("delete", "pod", "redis-0", "-n", "data")
     lab.kubectl("rollout", "status", "statefulset/redis", "-n", "data", "--timeout=80s")
 
@@ -224,11 +220,11 @@ SCENARIOS = {
             notes="The new risk version converts the amount to a 16-bit integer: payments above 327.67 fail.",
         ),
         Scenario(
-            "inc-004", corrupt_redis, repair_redis, ("PodsNotReady", "PaymentsNotDecided", "PodRestarting"),
+            "inc-004", lock_out_redis, let_redis_in, ("PodsNotReady", "PaymentsNotDecided", "PodRestarting"),
             Fault.DEPENDENCY_DOWN, (Component.REDIS,),
-            (r"redis.*(CrashLoop|BackOff|0/1|restarts)", r"Bad file format|append only file", r"Redis(Connection|Timeout)Exception"),
+            (r"redis.*(CrashLoop|BackOff|0/1|restarts)", r"append only file.*Permission denied|Permission denied", r"Redis(Connection|Timeout)Exception"),
             before=set_env("payments", "Payments__BannerText", "none"),
-            notes="Redis cannot read its append-only file after a restart and crash-loops.",
+            notes="The folder of the append-only file has no permissions, so Redis crash-loops after a restart.",
         ),
         Scenario(
             "inc-005", pool_size(1), pool_size(20), ("PaymentsServerErrors", "PaymentsNotDecided", "PodsNotReady"),
