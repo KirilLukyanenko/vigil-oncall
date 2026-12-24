@@ -1,0 +1,12 @@
+{
+ "id": "inc-009",
+ "alert": {
+  "name": "PaymentsLatencySLOBreached",
+  "severity": "warning",
+  "summary": "PaymentsLatencySLOBreached",
+  "labels": {},
+  "fired_at": "2026-12-24T00:16:38.991Z"
+ },
+ "window_start": "2026-12-23T23:57:28.051Z",
+ "now": "2026-12-24T00:17:38.992Z"
+}

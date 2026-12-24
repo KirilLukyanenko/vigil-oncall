@@ -1,0 +1,16 @@
+{
+ "incident_id": "inc-009",
+ "verdict": "incident",
+ "fault": "cpu_saturation",
+ "components": [
+  "node"
+ ],
+ "injected_at": "2026-12-24T00:03:28.863000Z",
+ "split": "held_out",
+ "decisive": [
+  "node_cpu|node_load",
+  "nightly-report",
+  "node_.*(9\\d|100)"
+ ],
+ "notes": "A process outside Kubernetes takes the node's CPU. No workload was changed."
+}
