@@ -17,6 +17,7 @@ The three model variants share the system prompt, the model, the effort and the 
 every variant is graded in the same way, so `tools` is also checked, only later and without telling the model.
 
 ## Limits
-- The one-shot overview was written with the fault list in mind. It is a strong baseline, not a typical dashboard.
+- The one-shot overview was written with the fault list in mind. Still,
+  it has no node CPU, so `one-shot` could not solve `inc-009`. The overview was not changed after that run.
 - `runbook` always gives the same answer, so it runs once per incident.
 - Few incidents mean wide intervals. The table prints them, and repeats of one incident are not independent.

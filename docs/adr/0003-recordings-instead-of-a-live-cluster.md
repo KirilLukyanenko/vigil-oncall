@@ -24,5 +24,6 @@ runs of one variant, needs the same incident again.
 - The harmless change is a rollout, and a rollout has effects: in `inc-002`, `inc-006` and `inc-007` another alert was
   already pending when the fault went in. The alert that called the agent was a different one, caused by the fault.
 - A first recording of `inc-009` was discarded before any run: latency had passed its limit before the fault, because
-  the node was nearly full. It was recorded again at 25 payments per second, and the recorder now refuses such a start.
+  the node was nearly full. The recorder now refuses such a start.
+  A second try at 25 payments per second raised no alert; the third, with a heavier process, is the one in use.
 - One node, synthetic traffic: these incidents are simpler than those of a large company.

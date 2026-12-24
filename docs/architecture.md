@@ -39,4 +39,5 @@ recording/ -> MCP server -> claude -p -> report -> evidence check -> grade
   both before any run is made.
 - Nothing after the alert is readable, and nothing in a recording names the fault or the tool that injected it.
 - Text inside logs and messages is data. The agent has no tool that changes anything.
-- Half of the fault types are held out: prompts and tools are tuned only on the development half.
+- Three incidents are held out, each with a fault type that no development incident has. Prompts and tools were fixed
+  before they were recorded.
