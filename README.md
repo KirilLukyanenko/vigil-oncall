@@ -1,6 +1,6 @@
 # vigil-oncall
 
-An AI on-call agent for [Vigil](docs/architecture.md#vigil), a payment platform on Kubernetes. An alert fires; the
+An AI on-call agent for [Vigil](https://github.com/KirilLukyanenko/vigil), a payment platform on Kubernetes. An alert fires; the
 agent reads metrics, logs, traces and cluster state, names the cause, and proves it. Code then runs every cited query
 again and sends the report back if a quote is not there.
 
@@ -107,3 +107,7 @@ Recording new incidents needs a running Vigil and breaks it on purpose: `uv run 
 
 Design: [docs/architecture.md](docs/architecture.md). Decisions: [docs/adr](docs/adr).
 All runs with their reports: [evals/runs](evals/runs).
+
+## License
+
+[MIT](LICENSE)
